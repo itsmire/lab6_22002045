@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Create Product</title>
+
+  <!-- Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f5f5f5;
+      margin: 0;
+      padding: 40px 15px;
+    }
+
+    .card {
+      max-width: 480px;
+      margin: auto;
+      background: white;
+      padding: 25px;
+      border-radius: 14px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    }
+
+    .title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: 20px;
+      position: relative;
+    }
+
+    .title::before {
+      content: "";
+      width: 4px;
+      height: 20px;
+      background: #2196F3;
+      border-radius: 2px;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 500;
+      color: #444;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid #ddd;
+      outline: none;
+      font-size: 14px;
+      transition: 0.2s;
+    }
+
+    input:focus {
+      border-color: #2196F3;
+      box-shadow: 0 0 0 2px rgba(33,150,243,0.15);
+    }
+
+    .input-icon {
+      position: relative;
+    }
+
+    .input-icon span {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #888;
+    }
+
+    .input-icon input {
+      padding-left: 28px;
+    }
+
+    .upload-box {
+      border: 2px dashed #ccc;
+      border-radius: 12px;
+      padding: 25px;
+      text-align: center;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .upload-box:hover {
+      border-color: #2196F3;
+      background: #fafafa;
+    }
+
+    .upload-box i {
+      font-size: 30px;
+      color: #888;
+      margin-bottom: 8px;
+    }
+
+    .preview img {
+      max-width: 100%;
+      border-radius: 8px;
+      margin-top: 10px;
+    }
+
+    .btn-submit {
+      width: 100%;
+      padding: 12px;
+      background: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 15px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .btn-submit:hover {
+      background: #43a047;
+    }
+  </style>
+</head>
+<body>
+
+<div class="card">
+
+  <div class="title">
+    <i class="fa fa-plus"></i>
+    Create Product
+  </div>
+
+  <form action="/create" method="POST" enctype="multipart/form-data">
+
+    <!-- Name -->
+    <div class="form-group">
+      <label>Name</label>
+      <input type="text" name="name" required>
+    </div>
+
+    <!-- Price -->
+    <div class="form-group">
+      <label>Price</label>
+      <div class="input-icon">
+        <span>$</span>
+        <input type="number" name="price" required>
+      </div>
+    </div>
+
+    <!-- Stock -->
+    <div class="form-group">
+      <label>Stock</label>
+      <input type="number" name="unit_in_stock" required>
+    </div>
+
+    <!-- Upload -->
+    <div class="form-group">
+      <label>Product Image</label>
+
+      <div class="upload-box" id="uploadBox">
+        <i class="fa fa-cloud-upload-alt"></i>
+        <p>Click to upload or drag & drop</p>
+        <input type="file" name="image" id="fileInput" hidden>
+      </div>
+
+      <div class="preview" id="preview"></div>
+    </div>
+
+    <button class="btn-submit">Create Product</button>
+  </form>
+
+</div>
+
+<script>
+  const uploadBox = document.getElementById("uploadBox");
+  const fileInput = document.getElementById("fileInput");
+  const preview = document.getElementById("preview");
+
+  uploadBox.onclick = () => fileInput.click();
+
+  fileInput.onchange = () => {
+    const file = fileInput.files[0];
+    if (file) {
+      preview.innerHTML = `<img src="${URL.createObjectURL(file)}">`;
+    }
+  };
+
+  uploadBox.addEventListener("dragover", e => {
+    e.preventDefault();
+    uploadBox.style.borderColor = "#2196F3";
+  });
+
+  uploadBox.addEventListener("dragleave", () => {
+    uploadBox.style.borderColor = "#ccc";
+  });
+
+  uploadBox.addEventListener("drop", e => {
+    e.preventDefault();
+    fileInput.files = e.dataTransfer.files;
+    fileInput.onchange();
+  });
+</script>
+
+</body>
+</html>
